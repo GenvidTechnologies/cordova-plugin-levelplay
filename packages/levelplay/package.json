@@ -1,0 +1,35 @@
+{
+  "name": "@genvidtech/cordova-plugin-levelplay",
+  "version": "1.0.0",
+  "description": "Cordova plugin for Unity LevelPlay (ironSource) 9 ads",
+  "license": "MIT",
+  "author": "Genvid Technologies, LLC",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/GenvidTechnologies/cordova-plugin-levelplay.git",
+    "directory": "packages/levelplay"
+  },
+  "bugs": "https://github.com/GenvidTechnologies/cordova-plugin-levelplay/issues",
+  "keywords": [
+    "ecosystem:cordova",
+    "cordova-android",
+    "cordova-ios",
+    "levelplay",
+    "ironsource"
+  ],
+  "files": [
+    "plugin.xml",
+    "src",
+    "www"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "cordova": {
+    "id": "@genvidtech/cordova-plugin-levelplay",
+    "platforms": [
+      "android",
+      "ios"
+    ]
+  }
+}

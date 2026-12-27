@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<widget id="com.genvidtech.levelplaydemo" version="1.0.0" xmlns="http://www.w3.org/ns/widgets">
+    <name>LevelPlay Demo</name>
+    <description>Compiles the LevelPlay plugins into an app.</description>
+    <access origin="*" />
+    <content src="index.html" />
+    <platform name="ios">
+        <preference name="deployment-target" value="15.0" />
+    </platform>
+</widget>

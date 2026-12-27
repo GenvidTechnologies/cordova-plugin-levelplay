@@ -1,0 +1,32 @@
+name: iOS
+
+# Compiles and links the demo app with the four plugins, for the simulator. It uses no
+# signing and no secrets.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v6
+      # The latest stable Xcode always has a matching simulator runtime on the runner.
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - run: npm run demo:setup
+      - run: npm run demo:ios

@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plugin xmlns="http://apache.org/cordova/ns/plugins/1.0"
+        xmlns:android="http://schemas.android.com/apk/res/android"
+        id="@genvidtech/cordova-plugin-levelplay" version="1.0.0">
+
+    <name>LevelPlay</name>
+    <description>Unity LevelPlay (ironSource) 9 ads, behind the JavaScript interface of chadori-mobile-ironsource 1.0.0.</description>
+    <license>MIT</license>
+    <keywords>cordova,levelplay,ironsource,ads,mediation</keywords>
+    <repo>https://github.com/GenvidTechnologies/cordova-plugin-levelplay.git</repo>
+    <issue>https://github.com/GenvidTechnologies/cordova-plugin-levelplay/issues</issue>
+
+    <preference name="LEVELPLAY_ANDROID_SDK_VERSION" default="9.8.0" />
+    <preference name="LEVELPLAY_IOS_POD_VERSION" default="9.8.0.0" />
+    <preference name="GOOGLE_ANDROID_PLAY_SERVICES_APPSET" default="16.0.0" />
+    <preference name="GOOGLE_ANDROID_PLAY_SERVICES_ADS_IDENTIFIER" default="18.1.0" />
+    <preference name="GOOGLE_ANDROID_PLAY_SERVICES_BASEMENT" default="18.1.0" />
+
+    <!-- The ad unit ids of the LevelPlay dashboard. "none" turns a format off. -->
+    <preference name="LEVELPLAY_ANDROID_REWARDED_AD_UNIT_ID" default="none" />
+    <preference name="LEVELPLAY_ANDROID_INTERSTITIAL_AD_UNIT_ID" default="none" />
+    <preference name="LEVELPLAY_ANDROID_BANNER_AD_UNIT_ID" default="none" />
+    <preference name="LEVELPLAY_IOS_REWARDED_AD_UNIT_ID" default="none" />
+    <preference name="LEVELPLAY_IOS_INTERSTITIAL_AD_UNIT_ID" default="none" />
+    <preference name="LEVELPLAY_IOS_BANNER_AD_UNIT_ID" default="none" />
+
+    <engines>
+        <engine name="cordova-android" version=">=12.0.0" />
+        <engine name="cordova-ios" version=">=7.0.0" />
+    </engines>
+
+    <!-- chadori-mobile-ironsource defines the same global object. -->
+    <js-module src="www/levelplay.js" name="LevelPlay">
+        <clobbers target="IronSource" />
+    </js-module>
+
+    <platform name="android">
+        <config-file target="res/xml/config.xml" parent="/*">
+            <feature name="LevelPlayPlugin">
+                <param name="android-package" value="com.genvidtech.cordova.levelplay.LevelPlayPlugin" />
+            </feature>
+            <preference name="LevelPlayRewardedAdUnitId" value="$LEVELPLAY_ANDROID_REWARDED_AD_UNIT_ID" />
+            <preference name="LevelPlayInterstitialAdUnitId" value="$LEVELPLAY_ANDROID_INTERSTITIAL_AD_UNIT_ID" />
+            <preference name="LevelPlayBannerAdUnitId" value="$LEVELPLAY_ANDROID_BANNER_AD_UNIT_ID" />
+        </config-file>
+
+        <config-file target="AndroidManifest.xml" parent="/manifest">
+            <uses-permission android:name="android.permission.INTERNET" />
+            <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+            <uses-permission android:name="com.google.android.gms.permission.AD_ID" />
+        </config-file>
+
+        <!-- Some ad networks load media over HTTP. -->
+        <resource-file src="src/android/network_security_config.xml" target="res/xml/network_security_config.xml" />
+        <edit-config file="AndroidManifest.xml" mode="merge" target="/manifest/application">
+            <application android:networkSecurityConfig="@xml/network_security_config" />
+        </edit-config>
+
+        <framework src="com.unity3d.ads-mediation:mediation-sdk:$LEVELPLAY_ANDROID_SDK_VERSION" />
+        <framework src="com.google.android.gms:play-services-appset:$GOOGLE_ANDROID_PLAY_SERVICES_APPSET" />
+        <framework src="com.google.android.gms:play-services-ads-identifier:$GOOGLE_ANDROID_PLAY_SERVICES_ADS_IDENTIFIER" />
+        <framework src="com.google.android.gms:play-services-basement:$GOOGLE_ANDROID_PLAY_SERVICES_BASEMENT" />
+
+        <source-file src="src/android/LevelPlayPlugin.java" target-dir="src/com/genvidtech/cordova/levelplay" />
+    </platform>
+
+    <platform name="ios">
+        <config-file target="config.xml" parent="/*">
+            <feature name="LevelPlayPlugin">
+                <param name="ios-package" value="LevelPlayPlugin" />
+            </feature>
+            <preference name="LevelPlayRewardedAdUnitId" value="$LEVELPLAY_IOS_REWARDED_AD_UNIT_ID" />
+            <preference name="LevelPlayInterstitialAdUnitId" value="$LEVELPLAY_IOS_INTERSTITIAL_AD_UNIT_ID" />
+            <preference name="LevelPlayBannerAdUnitId" value="$LEVELPLAY_IOS_BANNER_AD_UNIT_ID" />
+        </config-file>
+
+        <config-file target="*-Info.plist" parent="SKAdNetworkItems">
+            <array>
+                <dict><key>SKAdNetworkIdentifier</key><string>2u9pt9hc89.skadnetwork</string></dict>
+                <dict><key>SKAdNetworkIdentifier</key><string>3rd42ekr43.skadnetwork</string></dict>
+                <dict><key>SKAdNetworkIdentifier</key><string>44jx6755aq.skadnetwork</string></dict>
+                <dict><key>SKAdNetworkIdentifier</key><string>4fzdc2evr5.skadnetwork</string></dict>
+                <dict><key>SKAdNetworkIdentifier</key><string>8s468mfl3y.skadnetwork</string></dict>
+                <dict><key>SKAdNetworkIdentifier</key><string>c6k4g5qg8m.skadnetwork</string></dict>
+                <dict><key>SKAdNetworkIdentifier</key><string>f7s53z58qe.skadnetwork</string></dict>
+                <dict><key>SKAdNetworkIdentifier</key><string>hs6bdukanm.skadnetwork</string></dict>
+                <dict><key>SKAdNetworkIdentifier</key><string>m8dbw4sv7c.skadnetwork</string></dict>
+                <dict><key>SKAdNetworkIdentifier</key><string>prcb7njmu6.skadnetwork</string></dict>
+                <dict><key>SKAdNetworkIdentifier</key><string>su67r6k2v3.skadnetwork</string></dict>
+                <dict><key>SKAdNetworkIdentifier</key><string>t38b2kh725.skadnetwork</string></dict>
+                <dict><key>SKAdNetworkIdentifier</key><string>v72qych5uu.skadnetwork</string></dict>
+            </array>
+        </config-file>
+
+        <header-file src="src/ios/LevelPlayPlugin.h" />
+        <source-file src="src/ios/LevelPlayPlugin.m" />
+
+        <podspec>
+            <config>
+                <source url="https://cdn.cocoapods.org/" />
+            </config>
+            <pods>
+                <pod name="IronSourceSDK" spec="$LEVELPLAY_IOS_POD_VERSION" />
+            </pods>
+        </podspec>
+    </platform>
+</plugin>

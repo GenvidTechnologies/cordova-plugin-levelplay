@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plugin xmlns="http://apache.org/cordova/ns/plugins/1.0"
+        xmlns:android="http://schemas.android.com/apk/res/android"
+        id="@genvidtech/cordova-plugin-levelplay-meta" version="1.0.0">
+
+    <name>LevelPlay Meta adapter</name>
+    <description>The Meta mediation adapter for @genvidtech/cordova-plugin-levelplay.</description>
+    <license>MIT</license>
+    <keywords>cordova,levelplay,ironsource,ads,mediation</keywords>
+    <repo>https://github.com/GenvidTechnologies/cordova-plugin-levelplay.git</repo>
+    <issue>https://github.com/GenvidTechnologies/cordova-plugin-levelplay/issues</issue>
+
+    <preference name="LEVELPLAY_META_ANDROID_ADAPTER_VERSION" default="5.8.0" />
+    <preference name="META_ANDROID_SDK_VERSION" default="6.22.1" />
+    <preference name="LEVELPLAY_META_IOS_POD_VERSION" default="5.6.0.0" />
+
+    <platform name="android">
+        <framework src="com.unity3d.ads-mediation:facebook-adapter:$LEVELPLAY_META_ANDROID_ADAPTER_VERSION" />
+        <framework src="com.facebook.android:audience-network-sdk:$META_ANDROID_SDK_VERSION" />
+    </platform>
+
+    <platform name="ios">
+        <config-file target="*-Info.plist" parent="SKAdNetworkItems">
+            <array>
+                <dict><key>SKAdNetworkIdentifier</key><string>n38lu8286q.skadnetwork</string></dict>
+                <dict><key>SKAdNetworkIdentifier</key><string>v9wttpbfk9.skadnetwork</string></dict>
+            </array>
+        </config-file>
+
+        <podspec>
+            <config>
+                <source url="https://cdn.cocoapods.org/" />
+            </config>
+            <pods>
+                <pod name="IronSourceFacebookAdapter" spec="$LEVELPLAY_META_IOS_POD_VERSION" />
+            </pods>
+        </podspec>
+    </platform>
+</plugin>
