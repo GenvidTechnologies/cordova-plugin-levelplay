@@ -4,6 +4,8 @@ Cordova plugins for [Unity LevelPlay](https://docs.unity.com/en-us/grow/levelpla
 
 They replace `chadori-mobile-ironsource` 1.0.0 and three of its mediation adapters. The JavaScript functions, their arguments and the window events are the same, so code written for that plugin works without a change.
 
+> **Note:** This is a manual fork of the `chadori-mobile-ironsource` plugins by Chadori, not a GitHub fork, so it has no shared Git history with them. The native code, the JavaScript file, the tests and the demo app were written again for LevelPlay 9. The JavaScript interface, parts of the plugin manifests, some SKAdNetwork ID lists and the Android network security configuration come from the original plugins. Chadori does not maintain or support this version: report problems [here](https://github.com/GenvidTechnologies/cordova-plugin-levelplay/issues).
+
 | Package | Content | Android | iOS pod |
 |---|---|---|---|
 | `@genvidtech/cordova-plugin-levelplay` | The bridge and the LevelPlay SDK | `mediation-sdk` 9.8.0 | `IronSourceSDK` 9.8.0.0 |
@@ -90,4 +92,4 @@ To release, set the same version in the four `package.json` and `plugin.xml` fil
 
 ## License
 
-[MIT](LICENSE). The JavaScript interface, the plugin manifests and the adapter lists derive from the MIT-licensed plugins by Chadori. The native code is new.
+[MIT](LICENSE). The license keeps Chadori's copyright notice, because parts of this repository come from the original MIT-licensed plugins (see the note at the top).
