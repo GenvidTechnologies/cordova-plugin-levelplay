@@ -320,6 +320,10 @@ public class LevelPlayPlugin extends CordovaPlugin {
         if (initAnnounced) return;
         initAnnounced = true;
         fire("initializationCompleted", null);
+        // A page that reloaded missed the event for an ad that is already loaded.
+        if (rewardedAvailable) {
+            fire("rewardedVideoAvailabilityChanged", json("isAvailable", true));
+        }
     }
 
     private String readAdvertisingId() {

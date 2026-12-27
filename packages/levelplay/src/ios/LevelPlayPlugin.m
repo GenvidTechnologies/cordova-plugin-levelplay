@@ -301,6 +301,10 @@ typedef NS_ENUM(NSInteger, GVInitState) {
     if (_initAnnounced) return;
     _initAnnounced = YES;
     [self fire:@"initializationCompleted" data:nil];
+    // A page that reloaded missed the event for an ad that is already loaded.
+    if (_rewardedAvailable) {
+        [self fire:@"rewardedVideoAvailabilityChanged" data:@{@"isAvailable": @YES}];
+    }
 }
 
 /** Returns the ad unit id from config.xml, or nil when none is set. */
