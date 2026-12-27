@@ -78,6 +78,7 @@ public class LevelPlayPlugin extends CordovaPlugin {
 
     private LevelPlayInterstitialAd interstitialAd;
     private boolean interstitialLoading;
+    private boolean interstitialRequested;
 
     private LevelPlayBannerAdView bannerView;
     private boolean bannerLoaded;
@@ -304,6 +305,7 @@ public class LevelPlayPlugin extends CordovaPlugin {
             }
         }
         announceInit();
+        loadRequestedInterstitial();
     }
 
     private void onInitFailure(LevelPlayInitError error) {
@@ -314,6 +316,7 @@ public class LevelPlayPlugin extends CordovaPlugin {
         // The app can wait for this event before it goes on, so a failure is announced
         // too. No ad is available until a retry succeeds.
         announceInit();
+        loadRequestedInterstitial();
     }
 
     private void announceInit() {
@@ -351,6 +354,7 @@ public class LevelPlayPlugin extends CordovaPlugin {
         LevelPlaySegment segment = new LevelPlaySegment();
         for (Iterator<String> keys = data.keys(); keys.hasNext(); ) {
             String key = keys.next();
+            if (data.isNull(key)) continue;
             switch (key) {
                 case "segmentName":
                     segment.setSegmentName(data.getString(key));
@@ -464,7 +468,9 @@ public class LevelPlayPlugin extends CordovaPlugin {
     // Interstitial
 
     private void loadInterstitial() {
-        if (interstitialAd == null) {
+        if (initState == InitState.RUNNING) {
+            interstitialRequested = true;
+        } else if (interstitialAd == null) {
             fire("interstitialLoadFailed", error(ERROR_NOT_READY,
                 "Interstitials are off, or LevelPlay is not initialized."));
         } else if (interstitialAd.isAdReady()) {
@@ -473,6 +479,13 @@ public class LevelPlayPlugin extends CordovaPlugin {
             interstitialLoading = true;
             interstitialAd.loadAd();
         }
+    }
+
+    /** Answers a request that came during the initialization. */
+    private void loadRequestedInterstitial() {
+        if (!interstitialRequested) return;
+        interstitialRequested = false;
+        loadInterstitial();
     }
 
     private void showInterstitial(String placement) {

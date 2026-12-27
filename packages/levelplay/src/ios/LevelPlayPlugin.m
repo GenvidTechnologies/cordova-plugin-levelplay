@@ -122,28 +122,48 @@ typedef NS_ENUM(NSInteger, GVInitState) {
 
 @implementation GVBannerDelegate
 
+// The SDK does not say on which thread it calls this delegate.
+- (void)onMain:(void (^)(LevelPlayPlugin *plugin))action {
+    dispatch_async(dispatch_get_main_queue(), ^{
+        LevelPlayPlugin *plugin = self.plugin;
+        if (plugin) action(plugin);
+    });
+}
+
 - (void)didLoadAdWithAdInfo:(LPMAdInfo *)adInfo {
-    [self.plugin bannerLoaded];
+    [self onMain:^(LevelPlayPlugin *plugin) {
+        [plugin bannerLoaded];
+    }];
 }
 
 - (void)didFailToLoadAdWithAdUnitId:(NSString *)adUnitId error:(NSError *)error {
-    [self.plugin fire:@"bannerLoadFailed" error:error];
+    [self onMain:^(LevelPlayPlugin *plugin) {
+        [plugin fire:@"bannerLoadFailed" error:error];
+    }];
 }
 
 - (void)didClickAdWithAdInfo:(LPMAdInfo *)adInfo {
-    [self.plugin fire:@"bannerClicked" data:nil];
+    [self onMain:^(LevelPlayPlugin *plugin) {
+        [plugin fire:@"bannerClicked" data:nil];
+    }];
 }
 
 - (void)didExpandAdWithAdInfo:(LPMAdInfo *)adInfo {
-    [self.plugin fire:@"bannerScreenPresented" data:nil];
+    [self onMain:^(LevelPlayPlugin *plugin) {
+        [plugin fire:@"bannerScreenPresented" data:nil];
+    }];
 }
 
 - (void)didCollapseAdWithAdInfo:(LPMAdInfo *)adInfo {
-    [self.plugin fire:@"bannerScreenDismissed" data:nil];
+    [self onMain:^(LevelPlayPlugin *plugin) {
+        [plugin fire:@"bannerScreenDismissed" data:nil];
+    }];
 }
 
 - (void)didLeaveAppWithAdInfo:(LPMAdInfo *)adInfo {
-    [self.plugin fire:@"bannerLeftApplication" data:nil];
+    [self onMain:^(LevelPlayPlugin *plugin) {
+        [plugin fire:@"bannerLeftApplication" data:nil];
+    }];
 }
 
 @end
@@ -169,6 +189,7 @@ typedef NS_ENUM(NSInteger, GVInitState) {
     LPMInterstitialAd *_interstitialAd;
     GVInterstitialDelegate *_interstitialDelegate;
     BOOL _interstitialLoading;
+    BOOL _interstitialRequested;
 
     LPMBannerAdView *_bannerView;
     LPMAdSize *_bannerSize;
@@ -199,6 +220,13 @@ typedef NS_ENUM(NSInteger, GVInitState) {
 
 - (void)setMode:(CDVInvokedUrlCommand *)command {
     NSDictionary *mode = [command argumentAtIndex:0 withDefault:@{} andClass:[NSDictionary class]];
+    if ([mode.allValues containsObject:[NSNull null]]) {
+        [self.commandDelegate
+            sendPluginResult:[CDVPluginResult resultWithStatus:CDVCommandStatus_ERROR
+                                               messageAsString:@"Invalid arguments for \"setMode\"."]
+                  callbackId:command.callbackId];
+        return;
+    }
     _rewardedEnabled = [mode[@"reward"] boolValue];
     _interstitialEnabled = [mode[@"interstitial"] boolValue];
     _offerwallEnabled = [mode[@"offerwall"] boolValue];
@@ -237,7 +265,7 @@ typedef NS_ENUM(NSInteger, GVInitState) {
             // unless the app specifies one.
             NSString *userId = [self stringAt:2 of:command];
             if ([self integerAt:1 of:command] == kUserIdSpecified && userId.length > 0) {
-                [builder withUserId:userId];
+                builder = [builder withUserId:userId];
             }
             _initRequest = [builder build];
             [self startInit];
@@ -271,6 +299,7 @@ typedef NS_ENUM(NSInteger, GVInitState) {
         // The app can wait for this event before it goes on, so a failure is announced
         // too. No ad is available until a retry succeeds.
         [self announceInit];
+        [self loadRequestedInterstitial];
         return;
     }
 
@@ -295,6 +324,7 @@ typedef NS_ENUM(NSInteger, GVInitState) {
     }
 
     [self announceInit];
+    [self loadRequestedInterstitial];
 }
 
 - (void)announceInit {
@@ -361,6 +391,7 @@ typedef NS_ENUM(NSInteger, GVInitState) {
     LPMSegment *segment = [[LPMSegment alloc] init];
     for (NSString *key in data) {
         id value = data[key];
+        if (value == [NSNull null]) continue;
         if ([key isEqualToString:@"segmentName"]) {
             segment.segmentName = [value description];
         } else if ([key isEqualToString:@"level"]) {
@@ -478,7 +509,14 @@ typedef NS_ENUM(NSInteger, GVInitState) {
 #pragma mark - Interstitial
 
 - (void)createInterstitial:(CDVInvokedUrlCommand *)command {
-    if (!_interstitialAd) {
+    [self loadInterstitial];
+    [self succeed:command];
+}
+
+- (void)loadInterstitial {
+    if (_initState == GVInitStateRunning) {
+        _interstitialRequested = YES;
+    } else if (!_interstitialAd) {
         [self fire:@"interstitialLoadFailed"
           notReady:@"Interstitials are off, or LevelPlay is not initialized."];
     } else if ([_interstitialAd isAdReady]) {
@@ -487,7 +525,13 @@ typedef NS_ENUM(NSInteger, GVInitState) {
         _interstitialLoading = YES;
         [_interstitialAd loadAd];
     }
-    [self succeed:command];
+}
+
+/** Answers a request that came during the initialization. */
+- (void)loadRequestedInterstitial {
+    if (!_interstitialRequested) return;
+    _interstitialRequested = NO;
+    [self loadInterstitial];
 }
 
 - (void)isInterstitialReady:(CDVInvokedUrlCommand *)command {

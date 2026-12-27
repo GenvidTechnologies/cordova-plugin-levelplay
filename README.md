@@ -63,10 +63,14 @@ To check an integration, call `IronSource.validateIntegration` and read the devi
 - `rewardedVideoStarted` comes right after `rewardedVideoOpened`, and `rewardedVideoEnded` right before `rewardedVideoClosed`. LevelPlay 9 has no callback for either.
 - `rewardedVideoRewardReceived` can come after `rewardedVideoClosed`.
 - These functions succeed and do nothing: the Offerwall functions, `setVideoServerParams`, `clearVideoServerParams` and `setShouldTrackNetworkState`. `isBannerPlacementCapped` is always false.
-- iOS: `initialize` uses the specified user id. The other plugin read its arguments in the wrong order.
+- `segmentReceived` never comes: LevelPlay 9 has no callback for it.
+- iOS: `initialize` uses the specified user id. The other plugin read its arguments in the wrong order. With the advertising id type, the SDK generates the user id, as before.
+- iOS: `userCreationDate` in `setSegment` is in milliseconds since 1970, as on Android. The other plugin counted seconds since 2001.
+- iOS: the plugin does not set App Transport Security. See [Install](#install).
 - iOS: a banner always overlaps the web view, so `setBannerOverlap` does nothing.
 - `age` and `gender` in `setSegment` become custom values.
 - Android: `ACCESS_NETWORK_STATE` and `AD_ID` reach the app manifest. The other plugin declares them, but Cordova dropped them at install.
+- Android: release builds no longer trust certificate authorities that the user installed. Debug builds do.
 
 ## Develop
 
