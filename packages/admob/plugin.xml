@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <plugin xmlns="http://apache.org/cordova/ns/plugins/1.0"
         xmlns:android="http://schemas.android.com/apk/res/android"
-        id="@genvidtech/cordova-plugin-levelplay-admob" version="1.0.0">
+        id="@genvidtech/cordova-plugin-levelplay-admob" version="1.0.1">
 
     <name>LevelPlay AdMob adapter</name>
     <description>The AdMob mediation adapter for @genvidtech/cordova-plugin-levelplay.</description>
