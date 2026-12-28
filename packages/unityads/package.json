@@ -1,6 +1,6 @@
 {
   "name": "@genvidtech/cordova-plugin-levelplay-unityads",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Unity Ads adapter for @genvidtech/cordova-plugin-levelplay",
   "license": "MIT",
   "author": "Genvid Technologies, LLC",
