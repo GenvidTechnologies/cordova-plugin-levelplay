@@ -1,0 +1,33 @@
+{
+  "name": "@genvidtech/cordova-plugin-levelplay-admob",
+  "version": "1.0.0",
+  "description": "AdMob adapter for @genvidtech/cordova-plugin-levelplay",
+  "license": "MIT",
+  "author": "Genvid Technologies, LLC",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/GenvidTechnologies/cordova-plugin-levelplay.git",
+    "directory": "packages/admob"
+  },
+  "bugs": "https://github.com/GenvidTechnologies/cordova-plugin-levelplay/issues",
+  "keywords": [
+    "ecosystem:cordova",
+    "cordova-android",
+    "cordova-ios",
+    "levelplay",
+    "ironsource"
+  ],
+  "files": [
+    "plugin.xml"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "cordova": {
+    "id": "@genvidtech/cordova-plugin-levelplay-admob",
+    "platforms": [
+      "android",
+      "ios"
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "cordova-plugin-levelplay-workspace",
+  "private": true,
+  "license": "MIT",
+  "workspaces": ["packages/*"],
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "echo \"no TypeScript in this repository\"",
+    "test": "node --test \"test/*.test.js\"",
+    "build": "echo \"no build step: the plugins ship their sources\"",
+    "demo:setup": "node scripts/setup-demo.js",
+    "demo:android": "cd demo && npx cordova platform add android@15.1.0 && npx cordova build android",
+    "demo:ios": "cd demo && npx cordova platform add ios@8.0.1 && npx cordova build ios --emulator"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.0.0",
+    "eslint": "^9.0.0",
+    "globals": "^16.0.0"
+  }
+}

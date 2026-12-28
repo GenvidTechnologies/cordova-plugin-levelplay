@@ -1,0 +1,14 @@
+{
+  "project": {
+    "name": "cordova-plugin-levelplay",
+    "description": "Cordova plugins for Unity LevelPlay (ironSource) 9 and its AdMob, Meta and Unity Ads adapters.",
+    "languages": ["javascript", "java", "objective-c"]
+  },
+  "commands": {
+    "test": "npm run test",
+    "lint": "npm run lint",
+    "build": "npm run build",
+    "validate": "npm run lint && npm run test"
+  },
+  "repo": { "host": "github", "default_branch": "main" }
+}
